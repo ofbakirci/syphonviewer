@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syphon Viewer — Premiere Pro program çıkışı görüntüleyici</title>
+<meta name="description" content="Premiere Pro'nun program çıkışını (Syphon Transmit) normal, boyutlandırılabilir bir macOS penceresinde gösterir. Premiere 25.0'da kaldırılan Reference Monitor'ün yerini tutar.">
+<style>
+  :root {
+    --bg: #f6f5f2; --fg: #1c1c1e; --muted: #6b6b70; --card: #ffffff;
+    --line: #e3e1dc; --accent: #0a66c2; --accent-fg: #ffffff; --code: #ececf0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214; --fg: #ececf0; --muted: #9a9aa2; --card: #1c1c20;
+      --line: #2c2c32; --accent: #4c9aff; --accent-fg: #0b1220; --code: #26262c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  a { color: var(--accent); }
+  .dl { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 8px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 10px;
+    text-decoration: none; font-weight: 600; border: 1px solid var(--line);
+    background: var(--card); color: var(--fg);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+  .meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; margin: 16px 0;
+  }
+  code, pre {
+    font: 0.86em/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--code); border-radius: 6px;
+  }
+  code { padding: 2px 6px; }
+  pre { padding: 12px 16px; overflow-x: auto; }
+  pre code { padding: 0; background: none; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  kbd {
+    font: 0.85em ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--code); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 6px;
+  }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Syphon Viewer</h1>
+  <p class="sub">Premiere Pro'nun program çıkışını normal, boyutlandırılabilir bir macOS penceresinde gösterir.</p>
+
+  <p>Premiere 25.0'da kaldırılan <strong>Reference Monitor</strong>'ün yerini tutar.
+  Playback ayarlarındaki transmit çıkışının aksine ekranı fullscreen işgal etmez ve
+  istenen Space'e sabitlenebilir. Görüntü Syphon IOSurface paylaşımıyla gelir —
+  encode yok, kopya yok, boşta CPU/GPU harcamaz.</p>
+
+  <div class="dl">
+    <a class="btn primary" href="SyphonViewer.app.zip">SyphonViewer.app indir</a>
+    <a class="btn" href="SyphonViewer-kaynak.zip">Kaynak kodu indir</a>
+  </div>
+  <p class="meta">macOS, Apple Silicon (arm64) · ~156 KB · Developer ID imzalı, Apple tarafından notarize · sürüm 2026-08-21</p>
+
+  <div class="card">
+    <strong>2026-08-21 güncellemesi:</strong> Kaynak listesi değiştiğinde uygulamanın
+    çökmesine yol açan hata giderildi. Syphon sunucu bildirimleri arka plan thread'inden
+    geliyordu, menü de oradan güncelleniyordu; artık tüm arayüz işi ana thread'e alınıyor.
+    Uygulama artık Developer ID ile imzalı ve Apple tarafından notarize edildi;
+    ilk açılışta uyarı çıkmaz. Daha önce indirdiyseniz yenisiyle değiştirin.
+  </div>
+
+  <h2>Gereksinim</h2>
+  <p><a href="https://github.com/Syphon/Syphon-Transmit">Syphon Transmit</a> plugin'i
+  kurulu olmalı. Uygulama <code>Syphon.framework</code>'ü kendi içinde taşır;
+  plugin yalnızca Premiere tarafında çıkışı sağlamak için gerekir.</p>
+
+  <h2>Kullanım</h2>
+  <ol>
+    <li>Premiere → Settings → Playback → <strong>Syphon Transmit</strong> işaretli olsun
+        (monitör fullscreen tiki kapalı).</li>
+    <li><code>SyphonViewer.app</code>'i aç. Kaynak varsa otomatik bağlanır.</li>
+    <li><strong>Kaynak</strong> menüsünden sunucu değiştirilir.</li>
+    <li><strong>Pencere → Hep Üstte</strong> (<kbd>⌘T</kbd>), <strong>Tam Ekran</strong> (<kbd>⌘F</kbd>).</li>
+    <li>Belirli bir Space'e sabitlemek: Dock ikonuna sağ tık → Options → Assign To This Desktop.</li>
+  </ol>
+  <p>Pencere video oranında kilitlenir, konumunu ve boyutunu hatırlar.</p>
+
+  <h2>Kendin derle</h2>
+  <p>Kaynak zip'ini aç, Xcode Command Line Tools kuruluyken:</p>
+  <pre><code>./build.sh</code></pre>
+  <p>Script <code>Syphon.framework</code>'ü Transmit bundle'dan alır, derler ve
+  <code>~/Applications/SyphonViewer.app</code> olarak kurar. Tek Swift dosyası:
+  Metal renderer + pencere + kaynak menüsü. Shader'lar runtime'da derlenir,
+  ayrı <code>.metallib</code> yok.</p>
+
+  <footer>
+    <p><code>Syphon.framework</code> Simplified BSD (Tom Butterworth &amp; Anton Marini).
+    Bu uygulama kodu serbestçe kullanılabilir.</p>
+    <p><a href="https://nousworks.co">nousworks.co</a></p>
+  </footer>
+</main>
+</body>
+</html>

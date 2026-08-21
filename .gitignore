@@ -1,0 +1,4 @@
+.DS_Store
+
+# Derleme çıktıları — dağıtım GitHub Releases üzerinden yapılır.
+site/*.zip
